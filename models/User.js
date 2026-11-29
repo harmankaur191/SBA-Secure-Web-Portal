@@ -22,11 +22,13 @@ const userSchema = new Schema({
 });
 
 userSchema.pre("save", async function (next) {
-  
+  if(!this.password || !this.isModified('password')){
+    return;
+  }
   if (this.isNew || this.isModified("password")) {
     const saltRounds = 10;
     this.password = await bcrypt.hash(this.password, saltRounds);
-    console.log('Hashed Password:'+ this.password);  
+   
   
   }
   });

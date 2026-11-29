@@ -3,14 +3,26 @@ import { Schema, model } from "mongoose";
 import bcrypt from 'bcrypt';
 
 const bookmarkSchema = new Schema({
-    content:{
-        type: String,
-        required: true
-    },
+    
     user: {
         type: Schema.Types.ObjectId,
         ref: User,
         required: true
+    },
+    title:{
+        type:String,
+        required: true,
+        trim: true
+    },
+    url:{
+        type: String,
+        required: true,
+        trim: true
+    },
+    notes:{
+        type: String,
+        trim: true,
+        default:'',
     },
     createdAt: {
         type: Date,
