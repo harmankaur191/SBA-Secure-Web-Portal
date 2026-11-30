@@ -27,5 +27,17 @@ router.post('/', async(req, res)=>{
     }
 });
 
+router.get('/', async(req, res)=>{
+    try{
+       
+        const bookmark = await Bookmark.find({user:req.user.data._id}).sort({createdAt: -1});
+        return res.json(bookmark);
+
+    }catch(e){
+        return res.status(500).json(e);
+    }
+});
+
+
 
 export default router;
